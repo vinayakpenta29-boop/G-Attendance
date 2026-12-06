@@ -328,7 +328,6 @@ fun DayWiseSalesChart(
                         }
 
                         if (points.isNotEmpty()) {
-                            // Shaded area fill beneath the line
                             val areaPath = Path().apply {
                                 moveTo(points.first().x, h)
                                 points.forEach { pt -> lineTo(pt.x, pt.y) }
@@ -347,7 +346,6 @@ fun DayWiseSalesChart(
                                 )
                             )
 
-                            // Main trend line
                             val linePath = Path().apply {
                                 moveTo(points.first().x, points.first().y)
                                 for (i in 1 until points.size) {
@@ -364,7 +362,6 @@ fun DayWiseSalesChart(
                                 )
                             )
 
-                            // Vertical guide line & data points
                             records.forEachIndexed { index, dayRecord ->
                                 val pt = points[index]
                                 val isSelected = dayRecord.dayOfMonth == selectedDayNum
@@ -986,13 +983,13 @@ fun ModernCalendarCard(
 ) {
     val daysInMonth = currentMonth.lengthOfMonth()
     val weekDayHeaders = listOf(
-        "M" to "सोम",
-        "T" to "मंगळ",
-        "W" to "बुध",
-        "T" to "गुरु",
-        "F" to "शुक्र",
-        "S" to "शनि",
-        "S" to "रवि"
+        Triple("M", "सोम", Color(0xFF4F46E5)),
+        Triple("T", "मंगळ", Color(0xFFE11D48)),
+        Triple("W", "बुध", Color(0xFF059669)),
+        Triple("T", "गुरु", Color(0xFFD97706)),
+        Triple("F", "शुक्र", Color(0xFF0284C7)),
+        Triple("S", "शनि", Color(0xFF7C3AED)),
+        Triple("S", "रवि", Color(0xFFDC2626))
     )
     val todayString = LocalDate.now().toString()
 
@@ -1013,7 +1010,7 @@ fun ModernCalendarCard(
                     .fillMaxWidth()
                     .padding(bottom = 8.dp)
             ) {
-                weekDayHeaders.forEach { (engDay, marathiDay) ->
+                weekDayHeaders.forEach { (engDay, marathiDay, marathiColor) ->
                     Column(
                         modifier = Modifier.weight(1f),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -1028,9 +1025,9 @@ fun ModernCalendarCard(
                         Text(
                             text = marathiDay,
                             textAlign = TextAlign.Center,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 9.5.sp,
-                            color = TextSecondary.copy(alpha = 0.85f),
+                            color = marathiColor,
                             maxLines = 1
                         )
                     }
