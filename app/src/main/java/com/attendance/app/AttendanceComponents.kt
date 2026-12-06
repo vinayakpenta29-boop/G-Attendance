@@ -985,7 +985,15 @@ fun ModernCalendarCard(
     onDayClick: (DayAttendance) -> Unit
 ) {
     val daysInMonth = currentMonth.lengthOfMonth()
-    val days = listOf("M", "T", "W", "T", "F", "S", "S")
+    val weekDayHeaders = listOf(
+        "M" to "सोम",
+        "T" to "मंगळ",
+        "W" to "बुध",
+        "T" to "गुरु",
+        "F" to "शुक्र",
+        "S" to "शनि",
+        "S" to "रवि"
+    )
     val todayString = LocalDate.now().toString()
 
     val firstDayOffset = currentMonth.atDay(1).dayOfWeek.value - 1
@@ -1005,15 +1013,27 @@ fun ModernCalendarCard(
                     .fillMaxWidth()
                     .padding(bottom = 8.dp)
             ) {
-                days.forEach { d ->
-                    Text(
-                        text = d,
+                weekDayHeaders.forEach { (engDay, marathiDay) ->
+                    Column(
                         modifier = Modifier.weight(1f),
-                        textAlign = TextAlign.Center,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
-                        color = TextSecondary
-                    )
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = engDay,
+                            textAlign = TextAlign.Center,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            color = TextSecondary
+                        )
+                        Text(
+                            text = marathiDay,
+                            textAlign = TextAlign.Center,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 9.5.sp,
+                            color = TextSecondary.copy(alpha = 0.85f),
+                            maxLines = 1
+                        )
+                    }
                 }
             }
 
