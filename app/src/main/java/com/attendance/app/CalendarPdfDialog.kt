@@ -38,6 +38,7 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.LocalDate
 
 @Composable
 fun CalendarPdfDialog(
@@ -45,6 +46,9 @@ fun CalendarPdfDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val today = remember { LocalDate.now() }
+    val defaultMonthIndex = today.monthValue - 1 // 0 = Jan ... 11 = Dec (Page 12)
+
     var viewYear by remember { mutableStateOf(initialYear) }
     var refreshTrigger by remember { mutableStateOf(0) }
 
@@ -77,7 +81,7 @@ fun CalendarPdfDialog(
     }
 
     var pageCount by remember { mutableStateOf(0) }
-    var currentPageIndex by remember { mutableStateOf(0) }
+    var currentPageIndex by remember { mutableStateOf(defaultMonthIndex) }
     var currentBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var isLoading by remember { mutableStateOf(false) }
 
@@ -174,8 +178,9 @@ fun CalendarPdfDialog(
                                 modifier = Modifier
                                     .clip(CircleShape)
                                     .clickable {
-                                        viewYear -= 1
-                                        currentPageIndex = 0
+                                        val newYear = viewYear - 1
+                                        viewYear = newYear
+                                        currentPageIndex = if (newYear == today.year) defaultMonthIndex else 0
                                     }
                                     .padding(horizontal = 6.dp)
                             )
@@ -193,8 +198,9 @@ fun CalendarPdfDialog(
                                 modifier = Modifier
                                     .clip(CircleShape)
                                     .clickable {
-                                        viewYear += 1
-                                        currentPageIndex = 0
+                                        val newYear = viewYear + 1
+                                        viewYear = newYear
+                                        currentPageIndex = if (newYear == today.year) defaultMonthIndex else 0
                                     }
                                     .padding(horizontal = 6.dp)
                             )
